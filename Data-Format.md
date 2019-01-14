@@ -1,10 +1,10 @@
 ## Data Columns - Documents <br>
 doc_id	<br>
-Project No.	<br>
-Title	<br>
-Source	<br>
-Section	<br>
-Subsection	<br>
-Country	<br>
-Paragraphs	<br>
-Link
+proj_no	<br>
+title	<br>
+source	<br>
+section	<br>
+subsection	<br>
+country	<br>
+paragraphs	<br>
+link
