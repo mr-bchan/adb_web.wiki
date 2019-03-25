@@ -2,6 +2,15 @@
 ### 1. Get word suggestions
 Endpoint: `/adb-api/suggest_words`
 
+**Request format:**
+
+> {
+>   "data": {
+>      "text": **`<user input text>`**
+>   }
+> }
+
+
 **Sample Request:**
 ```json
 
@@ -37,6 +46,14 @@ Endpoint: `/adb-api/get_problems`
 
 Note: Get results after User clicked `Search`
 
+**Request format:**
+
+> {
+>   "data": {
+>      "text": **`<user input text>`**,
+>      "type": **"problem"**
+>   }
+> }
 
 **Sample Request:**
 
@@ -95,6 +112,16 @@ POST  /adb-api/get_problems
 Endpoint: `/adb-api/get_problems`
 
 Note: Show cause and effect given an input problem
+
+
+**Request format:**
+
+> {
+>   "data": {
+>      "text": **`<user input text>`**,
+>      "type": **"cause_effect"**
+>   }
+> }
 
 **Sample Request:**
 
