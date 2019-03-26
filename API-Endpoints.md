@@ -178,3 +178,42 @@ POST  /adb-api/get_problems
     "success": true
 }
 ```
+
+### 4. Generate texts from input keywords
+Endpoint: `/adb-api/generate_text`
+
+**Request format:**
+
+> {
+>   "data": {
+>      "keywords": **`[keywords1, keywords2, keywords3]`**
+>   }
+> }
+
+
+**Sample Request:**
+```json
+
+POST  /adb-api/generate_text
+
+{
+  "data": {
+     "keyword": ["beijing air pollution", "rapidly growing emissions", "road transport for moving freight", "local air pollution", "global climate change"]
+  }
+}
+```
+**Sample Response:**
+```json
+{
+    "data": [
+        {
+          "keyword": "beijing air pollution",
+          "text": [ "text 1", "text 2", "text 3", ... , "textN"]
+        },
+        
+        ...
+        ...
+    ],
+    "success": true
+}
+```
