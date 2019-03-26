@@ -186,7 +186,7 @@ Endpoint: `/adb-api/generate_text`
 
 > {
 >   "data": {
->      "keywords": **`[keywords1, keywords2, keywords3]`**
+>      "keyword": **`[keywords1, keywords2, keywords3]`**
 >   }
 > }
 
