@@ -1,3 +1,7 @@
+ADB Problem Tree Generator API Reference
+
+Base URL: http://neuralmechanics.ai/adb-api
+
 
 ### 1. Get word suggestions
 Endpoint: `/adb-api/suggest_words`
@@ -41,7 +45,7 @@ POST  /adb-api/suggest_words
 }
 ```
 
-### 2. Get problems
+### 2-A. Get problems
 Endpoint: `/adb-api/get_problems`
 
 Note: Get results after User clicked `Search`
@@ -61,7 +65,7 @@ Note: Get results after User clicked `Search`
 POST  /adb-api/get_problems
 
 { "data": 
-     { "text":  "pollution", 
+     { "text":  "beijing air pollution", 
        "type": "problem"
      }
 }
@@ -72,19 +76,16 @@ POST  /adb-api/get_problems
     "data": {
         "data": [
             {
-                "country": "People's Republic of China",
-                "link": "https://www.adb.org/documents/peoples-republic-china-country-partnership-strategy-2016-2032",
-                "match": [
-                    "pollution"
-                ],
-                "project_no": "cps-china-2016-2020 ",
-                "score": 2.1886058,
-                "section": " II. THE COUNTRY STRATEGY ",
-                "source": " cps ",
-                "subsection": " B. ADB Country Strategy | 1. Strategic Priorities | a. Managing Climate Change and the Environment (realizing and Ecological Civilization)23",
-                "text": "adb will environmental sustainability and pollution control .",
-                "title": "Country Partnership Strategy (2016-2020)",
-                "type": "problem"
+                "country": "People’s Republic of China",
+                "link": "https://www.adb.org/projects/documents/jilin-urban-development-project-rrp",
+                "match": [],
+                "project_no": "46048-002",
+                "score": 0.7368137,
+                "section": "Footnote",
+                "source": " rrp ",
+                "subsection": "",
+                "text": "mega cities",
+                "title": "Jilin Urban Development Project"
             },
 
             ....
@@ -108,18 +109,20 @@ POST  /adb-api/get_problems
 }
 }
 ```
-### 3. Get cause and effects
+
+
+
+### 2-B. Get causes
 Endpoint: `/adb-api/get_problems`
 
-Note: Show cause and effect given an input problem
-
+Note: Get results after User clicked `Search`
 
 **Request format:**
 
 > {
 >   "data": {
 >      "text": **`<user input text>`**,
->      "type": **"cause_effect"**
+>      "type": **"cause"**
 >   }
 > }
 
@@ -129,57 +132,38 @@ Note: Show cause and effect given an input problem
 POST  /adb-api/get_problems
 
 { "data": 
-     { "text":  "pollution", 
-       "type": "cause_effect"
+     { "text":  "beijing air pollution", 
+       "type": "cause"
      }
 }
 ```
 
-**Sample Response:**
+
+### 2-C. Get effects
+Endpoint: `/adb-api/get_problems`
+
+**Request format:**
+
+> {
+>   "data": {
+>      "text": **`<user input text>`**,
+>      "type": **"effect"**
+>   }
+> }
+
+**Sample Request:**
 
 ```json
-{
-    "data": {
-        "data": [
-            {
-                "country": "People's Republic of China",
-                "link": "https://www.adb.org/documents/peoples-republic-china-country-partnership-strategy-2016-2032",
-                "match": [
-                    "pollution"
-                ],
-                "project_no": "cps-china-2016-2020 ",
-                "score": 2.1886058,
-                "section": " II. THE COUNTRY STRATEGY ",
-                "source": " cps ",
-                "subsection": " B. ADB Country Strategy | 1. Strategic Priorities | a. Managing Climate Change and the Environment (realizing and Ecological Civilization)23",
-                "text": "adb will environmental sustainability and pollution control .",
-                "title": "Country Partnership Strategy (2016-2020)",
-                "type": "cause"},
+POST  /adb-api/get_problems
 
-     ...
-     ...
-
-
-  
-        ],
-        "related_keywords": [
-            "air",
-            "pollutants",
-            "uses",
-            "zones",
-            "greenhouse",
-            "emissions",
-            "yangtze",
-            "gas",
-            "damage",
-            "resource"
-        ]
-    },
-    "success": true
+{ "data": 
+     { "text":  "beijing air pollution", 
+       "type": "effect"
+     }
 }
 ```
 
-### 4. Generate texts from input keywords
+### 3. Generate texts from input keywords
 Endpoint: `/adb-api/generate_text`
 
 **Request format:**
@@ -190,10 +174,8 @@ Endpoint: `/adb-api/generate_text`
 >   }
 > }
 
-
 **Sample Request:**
-```json
-
+```
 POST  /adb-api/generate_text
 
 {
